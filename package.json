@@ -1,0 +1,15 @@
+{
+  "name": "karavi-opm-rtl",
+  "version": "0.4.3",
+  "private": true,
+  "type": "module",
+  "description": "Host-aware Persian and Arabic RTL rendering for OMP terminals",
+  "omp": {
+    "extensions": [
+      "./karavi-opm-rtl.ts"
+    ]
+  },
+  "dependencies": {
+    "bidi-shaper": "0.1.2"
+  }
+}
