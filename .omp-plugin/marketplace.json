@@ -1,0 +1,37 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "karavi-omp",
+  "owner": {
+    "name": "Karavi",
+    "url": "https://github.com/akaravi"
+  },
+  "metadata": {
+    "description": "Official Karavi plugins for Oh My Pi (OMP).",
+    "version": "0.5.0"
+  },
+  "plugins": [
+    {
+      "name": "karavi-omp-rtl",
+      "description": "Display-only Persian and Arabic RTL rendering for OMP assistant replies, with automatic Orca detection and a Persian reading view.",
+      "version": "0.5.0",
+      "source": "./",
+      "category": "accessibility",
+      "author": {
+        "name": "Karavi",
+        "url": "https://github.com/akaravi"
+      },
+      "homepage": "https://github.com/akaravi/Karavi.Omp.RTL#readme",
+      "repository": "https://github.com/akaravi/Karavi.Omp.RTL",
+      "license": "Apache-2.0",
+      "keywords": [
+        "rtl",
+        "bidi",
+        "persian",
+        "farsi",
+        "arabic",
+        "terminal",
+        "accessibility"
+      ]
+    }
+  ]
+}

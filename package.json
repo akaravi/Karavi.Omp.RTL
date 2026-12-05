@@ -1,15 +1,67 @@
 {
-  "name": "karavi-opm-rtl",
-  "version": "0.4.3",
-  "private": true,
+  "name": "karavi-omp-rtl",
+  "version": "0.5.0",
+  "description": "Host-aware Persian and Arabic RTL rendering for the Oh My Pi (OMP) terminal",
   "type": "module",
-  "description": "Host-aware Persian and Arabic RTL rendering for OMP terminals",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Karavi",
+    "url": "https://github.com/akaravi"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akaravi/Karavi.Omp.RTL.git"
+  },
+  "homepage": "https://github.com/akaravi/Karavi.Omp.RTL#readme",
+  "bugs": {
+    "url": "https://github.com/akaravi/Karavi.Omp.RTL/issues"
+  },
+  "keywords": [
+    "omp",
+    "oh-my-pi",
+    "extension",
+    "plugin",
+    "rtl",
+    "bidi",
+    "persian",
+    "farsi",
+    "arabic",
+    "terminal",
+    "accessibility",
+    "i18n"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "karavi-omp-rtl.ts",
+    "install.ps1",
+    "install.sh",
+    "README.md",
+    "README.fa.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "omp": {
     "extensions": [
-      "./karavi-opm-rtl.ts"
+      "./karavi-omp-rtl.ts"
     ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings karavi-omp-rtl.ts tests scripts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "validate:marketplace": "node scripts/validate-marketplace.mjs",
+    "check": "npm run typecheck && npm run lint && npm test && npm run validate:marketplace",
+    "pack:check": "npm pack --dry-run"
   },
   "dependencies": {
     "bidi-shaper": "0.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "oxlint": "^1.96.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }

@@ -1,0 +1,57 @@
+name: Release
+
+# Manual only. No push or tag triggers: a maintainer starts every release.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release (must match package.json, without v)"
+        required: true
+        type: string
+      publish_npm:
+        description: "Publish to npm after the GitHub release is created"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - name: Install dependencies
+        run: npm ci
+      - name: Verify requested version matches package.json
+        shell: bash
+        run: |
+          expected="${{ inputs.version }}"
+          actual="$(node -p "require('./package.json').version")"
+          if [ "$expected" != "$actual" ]; then
+            echo "Requested $expected but package.json has $actual" >&2
+            exit 1
+          fi
+      - name: Full validation
+        run: npm run check
+      - name: Package validation
+        run: npm pack --dry-run
+      - name: Create GitHub release and tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ inputs.version }}" --title "v${{ inputs.version }}" --generate-notes
+      - name: Publish to npm
+        if: ${{ inputs.publish_npm }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public
