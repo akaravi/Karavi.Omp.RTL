@@ -1,8 +1,8 @@
 # Marketplace Readiness
 
-Status: **ready for repository publication; no external submission target exists.**
+Status: **released as `v0.5.0`; no external submission target exists.**
 
-Prepared: 2026-12-05. Current version: `0.5.0`. Proposed release: `v0.5.0`. No commit, push, tag, release, or npm publication was performed.
+Prepared and released: 2026-12-05. Current version: `0.5.0`. Release commit: `d1ec069`. Tag: `v0.5.0`. GitHub release: <https://github.com/akaravi/Karavi.Omp.RTL/releases/tag/v0.5.0>. NPM publication was not performed.
 
 ## Decision summary
 
@@ -79,12 +79,15 @@ Created:
 | `node scripts/validate-marketplace.mjs` | Pass |
 | `omp config path` | Resolved isolated profile correctly |
 | `omp plugin marketplace add <local copy>` | Pass |
+| `omp plugin marketplace add akaravi/Karavi.Omp.RTL` (after push) | Pass from GitHub |
 | `omp plugin discover karavi-omp` | Pass: listed 0.5.0 |
 | `omp plugin install --dry-run karavi-omp-rtl@karavi-omp` | Pass: no mutation |
-| `omp plugin install karavi-omp-rtl@karavi-omp` | Pass |
+| `omp plugin install karavi-omp-rtl@karavi-omp` | Pass from the local catalog and again from GitHub after push |
 | `omp plugin list --json` | Pass: marketplace entry, version 0.5.0 |
 | `omp plugin doctor` | Pass with expected marketplace-only `package_manifest` warning |
 | Cached `node --input-type=module -e "import('./karavi-omp-rtl.ts')"` | Pass: factory and formatter exported; dependency resolved |
+| `git push origin main` | Pass: `36e0692..d1ec069` |
+| `gh release create v0.5.0` | Pass: tag at `d1ec069`, release published |
 | Cleanup of isolated `PI_CONFIG_DIR` | Removed |
 
 ## Test and validation results
@@ -101,14 +104,18 @@ Created:
 
 ## Publication blockers
 
-Hard blockers: none for repository publication.
+Hard blockers: none.
 
-External gates (require approval, intentionally not performed):
+Completed with explicit approval:
 
-1. Commit and push the 0.5.0 changes.
-2. Create tag `v0.5.0` and GitHub release.
-3. Publish to npm (optional).
-4. Announce the marketplace source.
+1. Commit `d1ec069` and push to `main`.
+2. Tag `v0.5.0` and GitHub release.
+3. Real GitHub marketplace add + install verified on an isolated profile.
+
+Remaining optional gates:
+
+1. Publish to npm (optional).
+2. Announce the marketplace source.
 
 ## Remaining issues and risks
 
